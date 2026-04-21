@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>俄罗斯方块</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- Chart.js 库 -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+<body>
+        <!-- 背景元素 -->
+        <div class="game-background"></div>
+        
+        <div class="game-container">
+            <h1>俄罗斯方块</h1>
+        
+        <!-- 模式选择界面 -->
+        <div class="mode-select" id="modeSelect">
+            <h2>选择游戏模式</h2>
+            <div class="mode-buttons">
+                <button id="classicModeBtn" class="mode-btn">经典模式</button>
+                <button id="timeModeBtn" class="mode-btn">时间挑战</button>
+                <button id="endlessModeBtn" class="mode-btn">无尽模式</button>
+                <button id="challengeModeBtn" class="mode-btn">挑战模式</button>
+            </div>
+            <div class="mode-extras">
+                <button id="achievementsBtn" class="extra-btn">成就</button>
+                <button id="statsBtn" class="extra-btn">统计</button>
+                <button id="settingsBtn" class="extra-btn">设置</button>
+            </div>
+        </div>
+        
+        <!-- 成就界面 -->
+        <div class="achievements" id="achievements">
+            <h2>成就</h2>
+            <div class="achievements-list" id="achievementsList">
+                <!-- 成就列表 -->
+            </div>
+            <button id="backFromAchievementsBtn" class="back-btn">返回</button>
+        </div>
+        
+        <!-- 设置界面 -->
+        <div class="settings" id="settings">
+            <h2>设置</h2>
+            <div class="settings-section">
+                <h3>主题</h3>
+                <div class="theme-selector" id="themeSelector">
+                    <button class="theme-btn" data-theme="pink">粉色可爱</button>
+                    <button class="theme-btn" data-theme="tech">科技感</button>
+                    <button class="theme-btn" data-theme="retro">复古</button>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>方块皮肤</h3>
+                <div class="skin-selector" id="skinSelector">
+                    <button class="skin-btn" data-skin="classic">经典</button>
+                    <button class="skin-btn" data-skin="neon">霓虹</button>
+                    <button class="skin-btn" data-skin="pastel">柔和</button>
+                </div>
+            </div>
+            <button id="backFromSettingsBtn" class="back-btn">返回</button>
+        </div>
+        
+        <!-- 统计界面 -->
+        <div class="stats" id="stats">
+            <h2>统计</h2>
+            <div class="stats-section">
+                <h3>游戏数据</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">总游戏次数</span>
+                        <span class="stat-value" id="totalGames">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">最高分</span>
+                        <span class="stat-value" id="highScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总消除行数</span>
+                        <span class="stat-value" id="totalLines">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总得分</span>
+                        <span class="stat-value" id="totalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tetris次数</span>
+                        <span class="stat-value" id="tetrisCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">特殊方块使用</span>
+                        <span class="stat-value" id="specialBlocksUsed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">道具使用</span>
+                        <span class="stat-value" id="powerUpsUsed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">最长游戏时间</span>
+                        <span class="stat-value" id="maxGameTime">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-section">
+                <h3>游戏统计</h3>
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+            <button id="backFromStatsBtn" class="back-btn">返回</button>
+        </div>
+        
+        <div class="game-main">
+            <div class="game-content">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="label">分数</span>
+                        <span class="value" id="score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">行数</span>
+                        <span class="value" id="lines">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">最高分数</span>
+                        <span class="value" id="gameHighScore">0</span>
+                    </div>
+                    <!-- 时间挑战模式的计时器 -->
+                    <div class="score-item time-item" id="timeItem" style="display: none;">
+                        <span class="label">时间</span>
+                        <span class="value" id="time">60</span>
+                    </div>
+                    <!-- 无尽模式的时间统计 -->
+                    <div class="score-item time-item" id="endlessTimeItem" style="display: none;">
+                        <span class="label">时间</span>
+                        <span class="value" id="endlessTime">00:00</span>
+                    </div>
+                    <!-- 挑战模式的关卡信息 -->
+                    <div class="score-item challenge-item" id="challengeItem" style="display: none;">
+                        <span class="label">关卡</span>
+                        <span class="value" id="challengeLevel">1</span>
+                    </div>
+                </div>
+                <div class="game-board" id="gameBoard">
+                    <!-- 游戏区域 -->
+                </div>
+            </div>
+            <div class="game-right-panel">
+                <div class="next-piece">
+                    <span class="label">下一个</span>
+                    <div class="next-board" id="nextBoard">
+                        <!-- 下一个方块预览 -->
+                    </div>
+                </div>
+                
+                <!-- 道具栏 -->
+                <div class="power-ups">
+                    <span class="label">道具</span>
+                    <div class="power-up-slots">
+                        <div class="power-up-slot" id="powerUp1"></div>
+                        <div class="power-up-slot" id="powerUp2"></div>
+                        <div class="power-up-slot" id="powerUp3"></div>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="startBtn">开始</button>
+                    <button id="pauseBtn" disabled>暂停</button>
+                    <button id="restartBtn" disabled>重新开始</button>
+                    <button id="endBtn" disabled>结束游戏</button>
+                    <button id="shareBtn" disabled>分享游戏</button>
+                </div>
+            </div>
+        </div>
+        <div class="game-over" id="gameOver">
+            <h2>游戏结束</h2>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <div class="game-over-buttons">
+                <button id="playAgainBtn">再玩一次</button>
+                <button id="backToMenuBtn">返回菜单</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
